@@ -1,6 +1,6 @@
-// Configuración exacta de la aplicación web Firebase compartida por el usuario.
+// Configuración exacta copiada del bloque Firebase que compartiste.
 window.CUMPLEAPP_FIREBASE_CONFIG = {
-  apiKey: "AIzaSyDZwFtMI8neI3XXeEV4JImkwH9Os5oJc",
+  apiKey: "AIzaSyDZwFtMI8neI3XXeEV4J4WImkwH9Os5oJc",
   authDomain: "cumpleanos-ffcd4.firebaseapp.com",
   projectId: "cumpleanos-ffcd4",
   storageBucket: "cumpleanos-ffcd4.firebasestorage.app",
