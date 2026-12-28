@@ -1,0 +1,10 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    match /cumpleapp_birthdays/{birthdayId} {
+      // Base de inicio: usuarios anónimos autenticados pueden leer/escribir.
+      // Para datos sensibles, sustituye por Auth con usuarios autorizados y roles.
+      allow read, create, update, delete: if request.auth != null;
+    }
+  }
+}
