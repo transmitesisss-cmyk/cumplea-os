@@ -2194,18 +2194,19 @@ button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-vis
     </div>
 
     <script>
-        let birthdays = JSON.parse(localStorage.getItem('cumple_general_birthday_app_data')) || [];
+        // Firebase es la única fuente de datos. No mostrar datos antiguos guardados desde Google Sheets.
+        let birthdays = [];
 
         let currentFilter = 'all';
         // ==================== CONEXIÓN GOOGLE SHEETS ====================
         // Lectura: CSV publicado de Google Sheets.
         // Escritura: Web App de Google Apps Script.
-        const googleSheetsUrl = 'https://docs.google.com/spreadsheets/d/e/2PACX-1vRIS56Nu-Eeh2jb1eyYu_7uqOGl8Qb_LXh5c48gD8iJYZw4RlCEsKidBaZ1zorpbjlpoeLOegNPucQS/pub?gid=0&single=true&output=csv';
-        const googleAppsScriptUrl = 'https://script.google.com/macros/s/AKfycbw3JYwWOhmpVhPo3PZn2Qmz2GEWyqhRhZq5wk5ESUeFxAHhcjOiTKUAIyhQUm2XaGEG/exec';
+        const googleSheetsUrl = ''; // Desactivado: los cumpleaños se leen exclusivamente desde Firestore.
+        const googleAppsScriptUrl = ''; // Desactivado: las altas, ediciones y bajas se guardan en Firestore.
 
         // Sobrescribe cualquier URL vieja guardada por versiones anteriores.
-        localStorage.setItem('cumple_general_birthday_sheets_url', googleSheetsUrl);
-        localStorage.setItem('cumple_general_birthday_apps_script_url', googleAppsScriptUrl);
+        localStorage.removeItem('cumple_general_birthday_sheets_url');
+        localStorage.removeItem('cumple_general_birthday_apps_script_url');
 
         // La hoja guarda el nombre. La imagen se sirve desde la carpeta del mismo sitio.
         function getBirthdayPhotosBaseUrl() {
