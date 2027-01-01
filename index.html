@@ -3,22 +3,22 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Recordatorio de Cumpleaños</title>
+    <title>CumpleApp | Atención al Usuario · ISSS</title>
     <script>
-        try { document.documentElement.classList.toggle('cumple-neon', localStorage.getItem('cumple_general_cumpleapp_neon_enabled') !== 'off'); } catch (_) {}
+        try { document.documentElement.classList.toggle('cumple-neon', localStorage.getItem('isss_cat_cumpleapp_neon_enabled') !== 'off'); } catch (_) {}
     </script>
     <!-- Favicon de Pastel Dinámico -->
     <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🎂</text></svg>">
     <!-- PWA: manifest real para instalación como aplicación -->
     <link rel="manifest" href="manifest.webmanifest">
-    <meta name="theme-color" content="#0e7490">
+    <meta name="theme-color" content="#ec4899">
     <meta name="mobile-web-app-capable" content="yes">
     <meta name="apple-mobile-web-app-capable" content="yes">
     <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
     <meta name="apple-mobile-web-app-title" content="CumpleApp">
     <meta name="application-name" content="CumpleApp">
     <meta name="format-detection" content="telephone=no">
-    <meta name="msapplication-TileColor" content="#0e7490">
+    <meta name="msapplication-TileColor" content="#ec4899">
     <link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png">
     <link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">
     <!-- Estilos de interfaz integrados: no se compilan al abrir la app. -->
@@ -1644,88 +1644,140 @@ button:focus-visible,a:focus-visible,[role=button]:focus-visible,input:focus-vis
 
 </style>
 
-<style id="cumpleapp-firebase-theme">
-:root{--ui-bg:#ECFEFF;--ui-panel:#ffffff;--ui-soft:#cffafe;--ui-ink:#164e63;--ui-muted:#527783;--ui-line:#a5f3fc;--ui-pink:#0e7490;--ui-purple:#0e7490;--ui-accent:#FB7185;--ui-shadow:0 8px 28px rgba(14,116,144,.09);color-scheme:light}
-html.dark{--ui-bg:#111827;--ui-panel:#1f2937;--ui-soft:#273449;--ui-ink:#f3f4f6;--ui-muted:#cbd5e1;--ui-line:#374151;--ui-pink:#a3e635;--ui-purple:#a3e635;--ui-accent:#a3e635;--ui-shadow:0 12px 32px rgba(0,0,0,.24);color-scheme:dark}
-html,body{min-height:100%;background:var(--ui-bg)!important;color:var(--ui-ink)!important}
-body{background:radial-gradient(ellipse at 10% 0%,color-mix(in srgb,var(--ui-pink) 12%,transparent) 0,transparent 42%),radial-gradient(ellipse at 95% 10%,color-mix(in srgb,var(--ui-accent) 10%,transparent) 0,transparent 35%),var(--ui-bg)!important}
-body::before{opacity:.35;background:radial-gradient(ellipse at 2% 12%,color-mix(in srgb,var(--ui-pink) 12%,transparent),transparent 45%),radial-gradient(ellipse at 100% 55%,color-mix(in srgb,var(--ui-accent) 9%,transparent),transparent 42%)}
-html.dark body::before{opacity:.22}
-html.dark .bg-white,html.dark .bg-slate-50,html.dark .bg-slate-100,html.dark .bg-cyan-50,html.dark .bg-pink-50,html.dark .bg-rose-50{background-color:var(--ui-panel)!important}
-html.dark .text-slate-900,html.dark .text-slate-800,html.dark .text-slate-700,html.dark .text-slate-600{color:var(--ui-ink)!important}
-html.dark .text-slate-500,html.dark .text-slate-400{color:var(--ui-muted)!important}
-html.dark .border-slate-100,html.dark .border-slate-200,html.dark .border-cyan-100,html.dark .border-cyan-200{border-color:var(--ui-line)!important}
-html.dark input,html.dark select,html.dark textarea{background:var(--ui-soft)!important;color:var(--ui-ink)!important;border-color:var(--ui-line)!important}
-html.dark input::placeholder,html.dark textarea::placeholder{color:#9ca3af!important}
-html.dark .birthday-photo-editor{background:var(--ui-panel)!important;border-color:var(--ui-line)!important}
-html.dark .birthday-photo-label,html.dark .birthday-photo-url{color:var(--ui-ink)!important}
-html.dark .birthday-photo-preview{background:var(--ui-soft)!important}
-html.dark .birthday-photo-help,html.dark .birthday-photo-status{color:var(--ui-muted)!important}
-html.dark .birthday-photo-editor input:not([type=file]){background:var(--ui-soft)!important;color:var(--ui-ink)!important;border-color:var(--ui-line)!important}
-html.dark .birthday-delete-dialog{background:var(--ui-panel)!important;color:var(--ui-ink)!important;border-color:var(--ui-line)!important}
-html.dark .birthday-delete-dialog input{background:var(--ui-soft)!important;color:var(--ui-ink)!important;border-color:var(--ui-line)!important}
-html.dark .birthday-delete-dialog button{background:var(--ui-soft)!important;color:var(--ui-ink)!important}
-html.dark .cumple-overview>div{background:var(--ui-panel)!important}
-html.dark #birthdayList .birthday-card-selectable,html.dark #modalContent,html.dark .cumple-controls,html.dark .cumple-today,html.dark .cumple-header,html.dark #emptyState{background:var(--ui-panel)!important;color:var(--ui-ink)!important;border-color:var(--ui-line)!important}
-html.dark .cumple-filter-group,html.dark .cumple-search #searchInput,.dark .cumple-card-note{background:var(--ui-soft)!important}
-html.dark .cumple-filter-group .filter-btn[aria-pressed=true]{background:var(--ui-panel)!important;color:var(--ui-pink)!important}
-html.dark .cumple-intro h2,html.dark .cumple-list-heading h2,html.dark .cumple-card-identity h4,html.dark .cumple-today time,html.dark .cumple-overview h3{color:var(--ui-ink)!important}
-html.dark .cumple-intro p,html.dark .cumple-list-heading p,html.dark .cumple-card-date,html.dark .cumple-footer,html.dark .cumple-overview p{color:var(--ui-muted)!important}
-html.dark .cumple-feature{border-color:var(--ui-line)!important}
-html.dark .birthday-celebration-inner{background:linear-gradient(145deg,#1f2937,#111827)!important;color:#f3f4f6!important}
-html.dark .birthday-title{background:linear-gradient(90deg,#a3e635,#f3f4f6)!important;background-clip:text!important;-webkit-background-clip:text!important}
-html.dark .birthday-name,html.dark .birthday-message{color:#f3f4f6!important}
-html.dark .birthday-message strong{color:#a3e635!important}
-html.dark #firebaseStatus{background:#1f2937;color:#a3e635;border-color:#374151}
-.bg-pink-500,.bg-pink-600,.birthday-photo-choose{background:var(--ui-pink)!important;color:#fff!important}
-.text-pink-500,.text-pink-600,.text-pink-700{color:var(--ui-pink)!important}
-.border-pink-100,.border-pink-200{border-color:var(--ui-line)!important}
-html.dark .bg-pink-500,html.dark .bg-pink-600,html.dark .birthday-photo-choose{color:#111827!important}
-button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px solid var(--ui-accent)!important;outline-offset:3px}
-.birthday-photo-editor{background:#ECFEFF;border-color:#a5f3fc}
-.birthday-photo-choose{background:#0e7490;color:#fff}
-.birthday-photo-remove{color:#e11d48}
-.birthday-celebration-card{background:linear-gradient(135deg,#0e7490,#FB7185)!important;box-shadow:0 18px 55px #0e749044!important}
-.birthday-celebration-inner{background:linear-gradient(145deg,#ECFEFF,#cffafe)!important;color:#164e63!important}
-.birthday-title{background:linear-gradient(90deg,#0e7490,#FB7185)!important;background-clip:text!important;-webkit-background-clip:text!important}
-.birthday-name,.birthday-message{color:#164e63!important}
-.birthday-message strong{color:#e11d48!important}
-.birthday-photo-wrap{background:linear-gradient(135deg,#0e7490,#FB7185)!important;box-shadow:0 8px 24px #0e749044!important}
-.birthday-avatar-fallback{background:#0e7490!important;color:#ECFEFF!important}
-#firebaseStatus{position:fixed;right:12px;bottom:12px;z-index:9998;border-radius:999px;padding:8px 12px;background:#fff;border:1px solid #a5f3fc;box-shadow:0 5px 20px #0e749022;font:700 11px Inter,sans-serif;color:#0e7490}
-#firebaseStatus[data-state=error]{color:#be123c;border-color:#fda4af}
-@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;scroll-behavior:auto!important}}
-</style>
-<style id="cumple-loading-styles">
-/* CumpleApp loading experience */
-#appTopProgress{position:fixed;z-index:10050;top:0;left:0;width:100%;height:3px;background:transparent;pointer-events:none;opacity:0;transition:opacity .2s}
-#appTopProgress .bar{height:100%;width:0;background:linear-gradient(90deg,#0e7490,#a3e635);box-shadow:0 0 10px #a3e635;transition:width .22s ease}
-#appTopProgress.active{opacity:1}#appTopProgress.done{opacity:0;transition:opacity .45s ease .25s}
-#appBootOverlay{position:fixed;inset:0;z-index:10040;display:grid;place-items:center;background:var(--ui-bg,#ECFEFF);transition:opacity .45s ease,visibility .45s ease}
-#appBootOverlay.is-hidden{opacity:0;visibility:hidden;pointer-events:none}
-#appBootLogo{width:92px;height:92px;overflow:visible;filter:drop-shadow(0 10px 22px #0e749025)}
-#appBootLogo .draw{fill:none;stroke:var(--ui-pink,#0e7490);stroke-width:3.2;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:520;stroke-dashoffset:520;animation:logoDraw 1.2s ease forwards}
-#appBootLogo .fill{fill:var(--ui-pink,#0e7490);opacity:0;animation:logoFill .35s ease 1.05s forwards}
-@keyframes logoDraw{to{stroke-dashoffset:0}}@keyframes logoFill{to{opacity:.16}}
-#birthdayList.is-loading{min-height:260px}
-.cumple-skeleton-card{min-width:0;padding:21px;border-radius:22px;background:var(--ui-panel);border:1px solid var(--ui-line);display:flex;flex-direction:column;gap:18px;min-height:158px}
-.skeleton-row{display:flex;align-items:center;gap:13px}.skeleton-block{position:relative;overflow:hidden;background:#d1d5db;border-radius:9px}
-.dark .skeleton-block{background:#374151}.skeleton-block:after{content:"";position:absolute;inset:0;transform:translateX(-100%);background:linear-gradient(90deg,transparent,rgba(255,255,255,.58),transparent);animation:skeletonShimmer 1.4s ease-in-out infinite}
-@keyframes skeletonShimmer{to{transform:translateX(100%)}}
-.skeleton-avatar{width:54px;height:54px;border-radius:17px;flex:0 0 54px}.skeleton-title{height:15px;width:48%;margin-bottom:9px}.skeleton-line{height:10px;width:70%}.skeleton-line.short{width:42%}.skeleton-chip{height:24px;width:78px;border-radius:999px}.skeleton-chip.small{width:104px}
-.cumple-like-btn{display:inline-flex;align-items:center;gap:5px;border:1px solid var(--ui-line);border-radius:999px;padding:7px 10px;background:var(--ui-soft);color:var(--ui-muted);font-size:11px;font-weight:800;min-height:32px;transition:transform .18s ease,color .18s ease,background .18s ease}
-.cumple-like-btn:active{transform:scale(.92)}.cumple-like-btn[aria-pressed="true"]{color:#fb7185;background:#fff1f2;border-color:#fecdd3}.dark .cumple-like-btn[aria-pressed="true"]{background:#3f1d2a;border-color:#9f4560;color:#fb7185}
-@media(prefers-reduced-motion:reduce){#appBootLogo .draw,#appBootLogo .fill,.skeleton-block:after{animation:none!important}#appBootOverlay,#appTopProgress .bar{transition:none}}
-</style>
+
+    <!-- IDENTIDAD VISUAL INSTITUCIONAL · ATENCIÓN AL USUARIO ISSS -->
+    <style id="cumple-isss-institutional">
+      :root {
+        --ui-bg:#f3f6fa; --ui-panel:#ffffff; --ui-ink:#172b45; --ui-muted:#64758b;
+        --ui-line:#dce5ef; --ui-soft:#edf3f8; --ui-pink:#087e9b; --ui-purple:#245b91;
+        --ui-shadow:0 10px 28px rgba(22,49,78,.07); color-scheme:light;
+      }
+      html.dark {
+        --ui-bg:#101b2a; --ui-panel:#17263a; --ui-ink:#edf4fb; --ui-muted:#a9bacb;
+        --ui-line:#2b4058; --ui-soft:#20334a; --ui-pink:#55c1d4; --ui-purple:#8bb9e8;
+        --ui-shadow:0 12px 32px rgba(0,0,0,.2); color-scheme:dark;
+      }
+      body { background:var(--ui-bg)!important; color:var(--ui-ink); }
+      body::before { background:radial-gradient(ellipse at 4% 0%,rgba(40,126,165,.09),transparent 42%),radial-gradient(ellipse at 100% 45%,rgba(226,181,91,.07),transparent 38%); }
+      #cumpleNeonAmbient,#cumpleNeonParticles,.ambient-particle { display:none!important; }
+      .cumple-header { background:color-mix(in srgb,var(--ui-panel) 94%,transparent)!important; border-color:var(--ui-line)!important; box-shadow:0 3px 18px rgba(20,48,76,.05)!important; }
+      .cumple-header-inner, main.cumple-main { max-width:1240px; }
+      .cumple-brand > div:first-child { background:linear-gradient(145deg,#17658b,#12365d 72%,#0b8298)!important; border:0; border-radius:14px; box-shadow:0 7px 18px rgba(18,66,103,.2)!important; animation:none!important; }
+      .cumple-brand h1 { color:var(--ui-ink)!important; letter-spacing:-.65px; }
+      .cumple-brand h1 > span { background:#e7f1f7!important; color:#15577b!important; border:1px solid #cfe0eb!important; animation:none!important; box-shadow:none!important; }
+      html.dark .cumple-brand h1 > span { background:#203d56!important;color:#b9e4f1!important;border-color:#36536b!important; }
+      .cumple-brand p { color:var(--ui-muted)!important; font-size:10px; }
+      .cumple-toolbar > button:not(.cumple-new-button) { background:var(--ui-panel)!important; color:var(--ui-muted)!important; border:1px solid var(--ui-line)!important; box-shadow:none!important; }
+      .cumple-toolbar #notifBellBtn { color:#087e9b!important; }
+      .cumple-toolbar .cumple-new-button { background:linear-gradient(115deg,#15577b,#087e9b)!important; box-shadow:0 7px 18px rgba(8,126,155,.18)!important; border-radius:12px!important; }
+      .cumple-intro { padding:12px 0 4px; }
+      .cumple-eyebrow { color:#087e9b!important; letter-spacing:1.7px; }
+      .cumple-intro h2 { color:var(--ui-ink)!important; font-size:clamp(26px,3.5vw,39px); letter-spacing:-1.25px; }
+      .cumple-intro h2 span { color:#087e9b!important; }
+      html.dark .cumple-intro h2 span { color:#65c9d8!important; }
+      .cumple-intro p { color:var(--ui-muted)!important; max-width:650px; }
+      .cumple-mood-tools { display:none!important; }
+      .cumple-today { border-radius:14px; box-shadow:var(--ui-shadow); }
+      .cumple-today i { color:#0b7895!important; background:#e6f2f7!important; }
+      html.dark .cumple-today i { color:#78d1df!important;background:#203e53!important; }
+      .cumple-feature { background:linear-gradient(112deg,#12365d 0%,#15577b 57%,#087e9b 100%)!important; border:1px solid rgba(255,255,255,.17); border-radius:22px; box-shadow:0 15px 32px rgba(17,62,96,.16); }
+      .cumple-feature:nth-child(2n) { background:linear-gradient(112deg,#173c63,#176c87 60%,#278a9a)!important; }
+      .cumple-feature::before { opacity:.55; }
+      .cumple-feature-countdown { background:#ffffff12; }
+      .cumple-feature-avatar { border-radius:20px; }
+      .cumple-overview > div { border-radius:16px!important; box-shadow:var(--ui-shadow)!important; border-color:var(--ui-line)!important; }
+      .cumple-overview > div:nth-child(1) > div:first-child { background:#e8f3f7!important;color:#14728d!important; }
+      .cumple-overview > div:nth-child(2) > div:first-child { background:#fbf2df!important;color:#a87920!important; }
+      .cumple-overview > div:nth-child(3) > div:first-child { background:#eaf0f8!important;color:#315f91!important; }
+      html.dark .cumple-overview > div > div:first-child { filter:brightness(.78) saturate(.8); }
+      .cumple-list-heading h2 { color:var(--ui-ink)!important; }
+      .cumple-controls { border-radius:16px!important; box-shadow:var(--ui-shadow)!important; }
+      .cumple-search #searchInput { border:1px solid var(--ui-line)!important; border-radius:12px!important; }
+      .cumple-filter-group .filter-btn[aria-pressed="true"] { background:#15577b!important; color:#fff!important; border-color:#15577b!important; }
+      .cumple-filter-group .filter-btn { border-radius:10px!important; }
+      #syncDirectBtn { border-radius:11px!important; }
+      #birthdayList > .birthday-card-selectable { border-radius:17px!important; border-color:var(--ui-line)!important; box-shadow:var(--ui-shadow)!important; }
+      .cumple-footer { color:var(--ui-muted)!important; border-color:var(--ui-line)!important; }
+      #cumplePushNotice > div { border-radius:15px!important; }
+      @media(max-width:640px) {
+        .cumple-header-inner { padding:12px 16px!important; }
+        main.cumple-main { padding:22px 16px 48px!important; gap:20px!important; }
+        .cumple-intro { align-items:flex-start!important; flex-direction:column!important; gap:14px!important; }
+        .cumple-today { width:100%; }
+        .cumple-feature { grid-template-columns:minmax(0,1fr) 104px!important; gap:12px!important; padding:22px 18px!important; min-height:190px!important; }
+        .cumple-feature-countdown { width:94px!important;height:94px!important; }
+        .cumple-feature-countdown strong { font-size:38px!important; }
+        .cumple-feature-avatar { width:60px!important;height:60px!important;flex-basis:60px!important; }
+        .cumple-feature-person { gap:12px!important; }
+        .cumple-feature h3 { font-size:21px!important; }
+      }
+      @media(prefers-reduced-motion:reduce) { *,*::before,*::after { animation-duration:.01ms!important;animation-iteration-count:1!important;scroll-behavior:auto!important; } }
+    </style>
+
+
+    <!-- REFINAMIENTO VISUAL ISSS · V2 · SOLO CSS, SIN CAMBIOS DE LÓGICA -->
+    <style id="cumple-isss-polish-v2">
+      :root {
+        --ui-bg:#f4f7fb; --ui-panel:#fff; --ui-ink:#142d49; --ui-muted:#65778c;
+        --ui-line:#dce6f0; --ui-soft:#edf3f8; --ui-pink:#087e9b; --ui-purple:#245b91;
+        --ui-shadow:0 12px 30px rgba(19,53,84,.065); color-scheme:light;
+      }
+      html.dark {
+        --ui-bg:#0e1a29; --ui-panel:#17283c; --ui-ink:#edf4fb; --ui-muted:#a9bacb;
+        --ui-line:#2b4058; --ui-soft:#20354b; --ui-pink:#63c6d6; --ui-purple:#8bb9e8;
+        --ui-shadow:0 14px 34px rgba(0,0,0,.22); color-scheme:dark;
+      }
+      html { scroll-behavior:smooth; }
+      body { background:var(--ui-bg)!important; color:var(--ui-ink)!important; }
+      body::before { opacity:.7; background:radial-gradient(ellipse at 0 0,rgba(24,112,153,.075),transparent 38%),radial-gradient(ellipse at 100% 30%,rgba(217,164,65,.055),transparent 34%)!important; }
+      .cumple-header { background:color-mix(in srgb,var(--ui-panel) 94%,transparent)!important; border-color:var(--ui-line)!important; box-shadow:0 4px 18px rgba(16,48,78,.055)!important; }
+      .cumple-header-inner { max-width:1280px!important; min-height:72px; }
+      main.cumple-main { max-width:1280px!important; padding-top:30px!important; }
+      .cumple-brand > div:first-child { background:linear-gradient(145deg,#17658b,#12365d 72%,#087e9b)!important; border-radius:15px!important; box-shadow:0 7px 18px rgba(18,66,103,.18)!important; animation:none!important; }
+      .cumple-brand h1 { color:var(--ui-ink)!important; letter-spacing:-.55px; }
+      .cumple-brand p { color:var(--ui-muted)!important; letter-spacing:.15px; }
+      .cumple-toolbar > button:not(.cumple-new-button) { background:var(--ui-panel)!important; color:var(--ui-muted)!important; border:1px solid var(--ui-line)!important; box-shadow:none!important; border-radius:12px!important; }
+      .cumple-toolbar .cumple-new-button { background:linear-gradient(115deg,#15577b,#087e9b)!important; border-radius:12px!important; box-shadow:0 7px 18px rgba(8,126,155,.17)!important; }
+      .cumple-intro { padding:14px 0 8px!important; }
+      .cumple-eyebrow { color:#087e9b!important; letter-spacing:1.6px!important; }
+      .cumple-intro h2 { color:var(--ui-ink)!important; letter-spacing:-1.1px!important; }
+      .cumple-intro h2 span { color:#087e9b!important; text-shadow:none!important; }
+      html.dark .cumple-intro h2 span { color:#70d0de!important; }
+      .cumple-intro p { color:var(--ui-muted)!important; }
+      .cumple-today { border:1px solid var(--ui-line)!important; border-radius:16px!important; box-shadow:var(--ui-shadow)!important; }
+      .cumple-feature { border:1px solid rgba(255,255,255,.18)!important; border-radius:22px!important; background:linear-gradient(112deg,#12365d 0%,#15577b 58%,#087e9b 100%)!important; box-shadow:0 15px 32px rgba(17,62,96,.14)!important; }
+      .cumple-feature:nth-child(2n) { background:linear-gradient(112deg,#173c63,#176c87 60%,#278a9a)!important; }
+      .cumple-feature-countdown { background:rgba(255,255,255,.10)!important; border-color:rgba(255,255,255,.28)!important; box-shadow:none!important; }
+      .cumple-feature-avatar { border-radius:18px!important; box-shadow:0 0 0 3px rgba(255,255,255,.17)!important; animation:none!important; }
+      .cumple-overview > div { background:var(--ui-panel)!important; border:1px solid var(--ui-line)!important; border-radius:17px!important; box-shadow:var(--ui-shadow)!important; }
+      .cumple-overview > div:nth-child(1) > div:first-child { background:#e8f3f7!important;color:#14728d!important; }
+      .cumple-overview > div:nth-child(2) > div:first-child { background:#fbf2df!important;color:#a87920!important; }
+      .cumple-overview > div:nth-child(3) > div:first-child { background:#eaf0f8!important;color:#315f91!important; }
+      html.dark .cumple-overview > div > div:first-child { filter:brightness(.78) saturate(.8); }
+      .cumple-controls { background:var(--ui-panel)!important; border:1px solid var(--ui-line)!important; border-radius:17px!important; box-shadow:var(--ui-shadow)!important; }
+      .cumple-search #searchInput { background:var(--ui-soft)!important; border:1px solid var(--ui-line)!important; border-radius:12px!important; }
+      .cumple-filter-group .filter-btn { border-radius:10px!important; }
+      .cumple-filter-group .filter-btn[aria-pressed="true"] { background:#15577b!important; color:#fff!important; border-color:#15577b!important; }
+      #birthdayList > .birthday-card-selectable { background:var(--ui-panel)!important; border:1px solid var(--ui-line)!important; border-radius:17px!important; box-shadow:var(--ui-shadow)!important; }
+      #birthdayList > .birthday-card-selectable:hover { transform:translateY(-3px)!important; box-shadow:0 16px 34px rgba(19,53,84,.11)!important; }
+      .cumple-footer { color:var(--ui-muted)!important; border-color:var(--ui-line)!important; }
+      #cumplePushNotice > div { border-radius:15px!important; }
+      #customModal > div,#modalContent,#installModalContent { border-radius:22px!important; }
+      button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible { outline:3px solid rgba(8,126,155,.35)!important; outline-offset:2px!important; }
+      @media(max-width:640px) {
+        .cumple-header-inner { padding:11px 15px!important; }
+        main.cumple-main { padding:20px 15px 44px!important; gap:19px!important; }
+        .cumple-feature { grid-template-columns:minmax(0,1fr) 96px!important; gap:11px!important; padding:20px 16px!important; min-height:180px!important; }
+        .cumple-feature-countdown { width:88px!important;height:88px!important; }
+        .cumple-feature-countdown strong { font-size:35px!important; }
+      }
+      @media(prefers-reduced-motion:reduce) {
+        *,*::before,*::after { animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;scroll-behavior:auto!important; }
+      }
+    </style>
+
 </head>
 <body class="h-full bg-slate-50 dark:bg-slate-900 text-slate-800 dark:text-slate-100 flex flex-col font-sans antialiased transition-colors duration-500 overflow-x-hidden relative">
-<div id="appTopProgress" aria-hidden="true"><div class="bar"></div></div>
-<div id="appBootOverlay" aria-label="Cargando CumpleApp" role="status">
- <svg id="appBootLogo" viewBox="0 0 100 100" aria-hidden="true">
-  <path class="draw" d="M20 43h60l-6 38H26z M15 43c0-7 7-12 15-12 3-11 14-17 25-13 7 2 11 8 12 14 10-1 18 4 18 11 M32 55h36 M35 67h30 M42 25c-4-7 4-10 0-16 M58 25c-4-7 4-10 0-16"/>
-  <path class="fill" d="M20 43h60l-6 38H26z M15 43c0-7 7-12 15-12 3-11 14-17 25-13 7 2 11 8 12 14 10-1 18 4 18 11z"/>
- </svg>
-</div>
 <div id="cumpleNeonAmbient" aria-hidden="true"><span class="cumple-neon-mote" style="--mote-x:6%;--mote-y:18%;--mote-size:4px;--mote-color:#ef6dc7;--mote-delay:-0s;--mote-speed:8s"></span><span class="cumple-neon-mote" style="--mote-x:94%;--mote-y:24%;--mote-size:5px;--mote-color:#8de4e5;--mote-delay:-1s;--mote-speed:9s"></span><span class="cumple-neon-mote" style="--mote-x:3%;--mote-y:57%;--mote-size:7px;--mote-color:#ae8eff;--mote-delay:-2s;--mote-speed:10s"></span><span class="cumple-neon-mote" style="--mote-x:90%;--mote-y:76%;--mote-size:4px;--mote-color:#ff97ca;--mote-delay:-3s;--mote-speed:11s"></span><span class="cumple-neon-mote" style="--mote-x:14%;--mote-y:87%;--mote-size:4px;--mote-color:#9e9dff;--mote-delay:-4s;--mote-speed:8s"></span><span class="cumple-neon-mote" style="--mote-x:83%;--mote-y:9%;--mote-size:5px;--mote-color:#ffc384;--mote-delay:-5s;--mote-speed:9s"></span><span class="cumple-neon-mote" style="--mote-x:41%;--mote-y:5%;--mote-size:3px;--mote-color:#f27bcc;--mote-delay:-6s;--mote-speed:10s"></span><span class="cumple-neon-mote" style="--mote-x:97%;--mote-y:51%;--mote-size:4px;--mote-color:#9989ee;--mote-delay:-7s;--mote-speed:11s"></span><span class="cumple-neon-mote" style="--mote-x:24%;--mote-y:42%;--mote-size:3px;--mote-color:#6adadb;--mote-delay:-8s;--mote-speed:8s"></span></div>
 <div id="cumpleNeonParticles" aria-hidden="true"></div>
 
@@ -1749,9 +1801,9 @@ button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-vis
                 <div>
                     <h1 class="text-xl font-black tracking-tight text-slate-900 dark:text-white flex items-center gap-2">
                         CumpleApp 
-                        <span class="text-xs px-2.5 py-0.5 rounded-full bg-gradient-to-r from-pink-500 to-rose-500 text-white font-bold tracking-normal animate-pulse shadow-sm">Pro ✨</span>
+                        <span class="text-xs px-2.5 py-0.5 rounded-full bg-gradient-to-r from-pink-500 to-rose-500 text-white font-bold tracking-normal animate-pulse shadow-sm">ISSS</span>
                     </h1>
-                    <p class="text-xs text-slate-500 dark:text-slate-400">Nunca olvides una fecha especial</p>
+                    <p class="text-xs text-slate-500 dark:text-slate-400">Atención al Usuario · Celebramos a nuestro equipo</p>
                 </div>
             </div>
             <div class="cumple-toolbar flex items-center space-x-2.5 w-full sm:w-auto justify-end flex-wrap gap-y-2">
@@ -1789,9 +1841,9 @@ button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-vis
         
         <section class="cumple-intro" data-ui-reveal aria-labelledby="cumpleWelcomeTitle">
             <div>
-                <div class="cumple-eyebrow">Tu agenda de celebraciones</div>
-                <h2 id="cumpleWelcomeTitle">Cada cumpleaños,<br>un motivo para <span>celebrar.</span></h2>
-                <p>Las personas que quieres. Sus días especiales. Todo en un solo lugar.</p>
+                <div class="cumple-eyebrow">ATENCIÓN AL USUARIO · ISSS</div>
+                <h2 id="cumpleWelcomeTitle">Reconocemos a quienes hacen la diferencia <span>cada día.</span></h2>
+                <p>Un espacio para reconocer, compartir y celebrar los momentos especiales de nuestro personal.</p>
                 <div class="cumple-mood-tools" role="group" aria-label="Luces y sonidos">
                     <button type="button" id="cumpleNeonChip" class="cumple-mood-button" aria-pressed="true" onclick="window.toggleCumpleNeon()"><i class="fa-solid fa-wand-magic-sparkles" aria-hidden="true"></i><span>Neón activado</span></button>
                     <button type="button" id="cumpleSoundChip" class="cumple-mood-button" aria-pressed="false" onclick="toggleSound()"><i class="fa-solid fa-volume-xmark" aria-hidden="true"></i><span>Sonidos</span></button>
@@ -1848,7 +1900,7 @@ button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-vis
         </div>
 
         <div class="cumple-list-heading" data-ui-reveal>
-            <div><h2>Personas para celebrar</h2><p>Un detalle bonito empieza por recordar.</p></div>
+            <div><h2>Cumpleaños de nuestro personal</h2><p>Consulta las próximas fechas y celebremos juntos cada ocasión.</p></div>
             <span id="cumpleVisibleCount" class="cumple-result-count" role="status" aria-live="polite">Tu agenda</span>
         </div>
         <div class="cumple-controls border" data-ui-reveal>
@@ -1867,9 +1919,8 @@ button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-vis
         </div>
 
         <div class="flex-1">
-            <div id="birthdayList" class="grid grid-cols-1 md:grid-cols-2 gap-4 is-loading" aria-busy="true">
-                <div class="cumple-skeleton-card"><div class="skeleton-row"><div class="skeleton-block skeleton-avatar"></div><div style="flex:1"><div class="skeleton-block skeleton-title"></div><div class="skeleton-block skeleton-line short"></div></div></div><div class="skeleton-row" style="justify-content:space-between"><div class="skeleton-block skeleton-chip"></div><div class="skeleton-block skeleton-chip small"></div></div></div>
-                <div class="cumple-skeleton-card"><div class="skeleton-row"><div class="skeleton-block skeleton-avatar"></div><div style="flex:1"><div class="skeleton-block skeleton-title"></div><div class="skeleton-block skeleton-line short"></div></div></div><div class="skeleton-row" style="justify-content:space-between"><div class="skeleton-block skeleton-chip"></div><div class="skeleton-block skeleton-chip small"></div></div></div>
+            <div id="birthdayList" class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                <!-- Tarjetas dinámicas aquí -->
             </div>
             <div id="emptyState" class="hidden flex flex-col items-center justify-center py-16 text-center animate-fade-in">
                 <div class="w-16 h-16 rounded-2xl bg-slate-100 dark:bg-slate-800 text-slate-400 flex items-center justify-center text-2xl mb-4 animate-float">
@@ -1879,7 +1930,7 @@ button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-vis
                 <p class="text-sm text-slate-400 mt-1 max-w-sm">Agrega nuevos cumpleaños usando el botón superior o sincroniza desde tu hoja web.</p>
             </div>
         </div>
-        <div class="cumple-footer"><i class="fa-solid fa-heart" aria-hidden="true"></i> Hecho para recordar y celebrar.</div>
+        <div class="cumple-footer"><i class="fa-solid fa-heart" aria-hidden="true"></i> Atención al Usuario · Instituto Salvadoreño del Seguro Social</div>
     </main>
 
 
@@ -1973,7 +2024,7 @@ button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-vis
                     </div>
                     <div>
                         <label class="block text-xs font-semibold text-slate-600 dark:text-slate-400 uppercase tracking-wider mb-1.5">Categoría / Relación</label>
-                        <input id="bCategory" class="w-full px-4 py-2.5 bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-700 rounded-xl text-sm text-slate-800 dark:text-slate-100 focus:outline-none focus:ring-2 focus:ring-pink-500/20 focus:border-pink-500 transition-all" list="birthdayCategoryList" type="text" maxlength="80" placeholder="Escribe o selecciona una categoría" autocomplete="off"><datalist id="birthdayCategoryList"></datalist>
+                        <select id="bCategory" name="birthday-category" required class="w-full px-4 py-2.5 bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-700 rounded-xl text-sm text-slate-800 dark:text-slate-100 focus:outline-none focus:ring-2 focus:ring-pink-500/20 focus:border-pink-500 transition-all"><option value="" selected disabled>Selecciona una categoría</option></select>
                     </div>
                 </div>
                 <div class="birthday-photo-editor">
@@ -2194,19 +2245,21 @@ button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-vis
     </div>
 
     <script>
-        // Firebase es la única fuente de datos. No mostrar datos antiguos guardados desde Google Sheets.
-        let birthdays = [];
+        let birthdays = JSON.parse(localStorage.getItem('isss_cat_birthday_app_data')) || [
+            { name: 'Maria Mejia', date: '1995-02-05', category: 'Atencion al usuario', notes: 'Le encantan las flores rojas', photo: '' },
+            { name: 'Krissia Rosa', date: '1990-02-19', category: 'Atencion al usuario', notes: 'Café de especialidad', photo: '' }
+        ];
 
         let currentFilter = 'all';
         // ==================== CONEXIÓN GOOGLE SHEETS ====================
         // Lectura: CSV publicado de Google Sheets.
         // Escritura: Web App de Google Apps Script.
-        const googleSheetsUrl = ''; // Desactivado: los cumpleaños se leen exclusivamente desde Firestore.
-        const googleAppsScriptUrl = ''; // Desactivado: las altas, ediciones y bajas se guardan en Firestore.
+        const googleSheetsUrl = 'https://docs.google.com/spreadsheets/d/e/2PACX-1vT0lBJXEhWgRD8RlbsiW3GD4tnDeCVSnjD8GPlRJgtGT5MxRkOUUnGyhQorziN2vyBH6foBSjEneg9S/pub?output=csv';
+        const googleAppsScriptUrl = 'https://script.google.com/macros/s/AKfycbwibPAEL1syNsJ97YBLcBneo8Hbp-OfJbQ2GBVaSViy5q0-6-yiOfAosj6T6AfesBBgTg/exec';
 
         // Sobrescribe cualquier URL vieja guardada por versiones anteriores.
-        localStorage.removeItem('cumple_general_birthday_sheets_url');
-        localStorage.removeItem('cumple_general_birthday_apps_script_url');
+        localStorage.setItem('isss_cat_birthday_sheets_url', googleSheetsUrl);
+        localStorage.setItem('isss_cat_birthday_apps_script_url', googleAppsScriptUrl);
 
         // La hoja guarda el nombre. La imagen se sirve desde la carpeta del mismo sitio.
         function getBirthdayPhotosBaseUrl() {
@@ -2241,7 +2294,7 @@ button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-vis
                     'https://raw.githubusercontent.com/carlosmarcenaro64-cell/Isss/refs/heads/main/fotos/cumpleanos/',
                     'https://github.com/carlosmarcenaro64-cell/Isss/blob/main/fotos/cumpleanos/',
                     'https://github.com/carlosmarcenaro64-cell/Isss/raw/main/fotos/cumpleanos/',
-                    'https://carlosmarcenaro64-cell.github.io/Isss/fotos/cumpleanos/'
+                    'https://carlosmarcenaro64-cell.github.io/lsss/fotos/cumpleanos/'
                 ];
                 for (const folder of folders) {
                     const base = new URL(folder);
@@ -2319,7 +2372,7 @@ button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-vis
         }
 
         let deferredPrompt = null;
-        let soundEnabled = localStorage.getItem('cumple_general_birthday_app_sound') !== 'off';
+        let soundEnabled = localStorage.getItem('isss_cat_birthday_app_sound') !== 'off';
         let audioContext = null;
 
         // Sonidos sintetizados, siempre después de una interacción y con silencio inmediato.
@@ -2419,7 +2472,7 @@ button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-vis
         function toggleSound() {
             cumpleAudioUnlocked = true;
             soundEnabled = !soundEnabled;
-            try { localStorage.setItem('cumple_general_birthday_app_sound', soundEnabled ? 'on' : 'off'); } catch (_) {}
+            try { localStorage.setItem('isss_cat_birthday_app_sound', soundEnabled ? 'on' : 'off'); } catch (_) {}
             if (!soundEnabled) stopCumpleSounds();
             updateSoundUI();
             if (soundEnabled) playSuccessSound();
@@ -2622,7 +2675,7 @@ button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-vis
         async function shareCumpleApp() {
             playClickSound();
 
-            const appUrl = 'https://carlosmarcenaro64-cell.github.io/Isss/Cumple.html';
+            const appUrl = 'https://carlosmarcenaro64-cell.github.io/lsss/Cumple.html';
             const shareData = {
                 title: 'CumpleApp 🎂',
                 text: 'Te comparto CumpleApp, una app para recordar cumpleaños y fechas especiales. 🎉',
@@ -2756,7 +2809,7 @@ button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-vis
 
         window.onload = function() {
             updateSoundUI();
-            const savedTheme = localStorage.getItem('cumple_general_birthday_app_theme');
+            const savedTheme = localStorage.getItem('isss_cat_birthday_app_theme');
             if (savedTheme === 'dark') {
                 document.documentElement.classList.add('dark');
                 document.getElementById('themeIcon').className = 'fa-solid fa-sun text-sm';
@@ -3231,17 +3284,17 @@ button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-vis
             const icon = document.getElementById('themeIcon');
             if (html.classList.contains('dark')) {
                 html.classList.remove('dark');
-                localStorage.setItem('cumple_general_birthday_app_theme', 'light');
+                localStorage.setItem('isss_cat_birthday_app_theme', 'light');
                 icon.className = 'fa-solid fa-moon text-sm';
             } else {
                 html.classList.add('dark');
-                localStorage.setItem('cumple_general_birthday_app_theme', 'dark');
+                localStorage.setItem('isss_cat_birthday_app_theme', 'dark');
                 icon.className = 'fa-solid fa-sun text-sm';
             }
         }
 
         function saveData() {
-            localStorage.setItem('cumple_general_birthday_app_data', JSON.stringify(birthdays));
+            localStorage.setItem('isss_cat_birthday_app_data', JSON.stringify(birthdays));
         }
 
         function normalizeBirthdayCategory(value) {
@@ -3249,16 +3302,86 @@ button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-vis
             return String(value || '').trim() || 'Otro';
         }
 
-        function refreshBirthdayCategorySuggestions() {
-            const list = document.getElementById('birthdayCategoryList');
-            if (!list) return;
-            const categories = [...new Set((birthdays || [])
-                .map(item => String(item.category || '').trim())
-                .filter(Boolean))].sort((a, b) => a.localeCompare(b, 'es'));
-            list.innerHTML = categories.map(category =>
-                `<option value="${String(category).replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;')}"></option>`
-            ).join('');
+
+        let birthdayCategoryOptions = [];
+        let birthdayCategoryRequest = null;
+
+        function requestBirthdayCategoryOptions() {
+            if (birthdayCategoryRequest) return birthdayCategoryRequest;
+            birthdayCategoryRequest = new Promise((resolve, reject) => {
+                const callbackName = '__birthdayCategories_' + Date.now() + '_' + Math.random().toString(36).slice(2, 7);
+                const script = document.createElement('script');
+                let finished = false;
+                const cleanup = () => {
+                    if (finished) return;
+                    finished = true;
+                    clearTimeout(timer);
+                    script.remove();
+                    try { delete window[callbackName]; } catch (_) { window[callbackName] = undefined; }
+                };
+                const timer = setTimeout(() => {
+                    cleanup();
+                    birthdayCategoryRequest = null;
+                    reject(new Error('No se pudieron consultar las categorías de Google Sheets.'));
+                }, 15000);
+                window[callbackName] = (result) => {
+                    cleanup();
+                    birthdayCategoryRequest = null;
+                    if (result && result.status === 'success' && Array.isArray(result.categories)) {
+                        resolve(result.categories.map(v => String(v || '').trim()).filter(Boolean));
+                    } else {
+                        reject(new Error(result && result.message || 'Respuesta de categorías no válida.'));
+                    }
+                };
+                const url = new URL(googleAppsScriptUrl);
+                url.searchParams.set('action', 'getcategories');
+                url.searchParams.set('prefix', callbackName);
+                url.searchParams.set('_cb', String(Date.now()));
+                script.src = url.toString();
+                script.async = true;
+                script.onerror = () => {
+                    cleanup();
+                    birthdayCategoryRequest = null;
+                    reject(new Error('No se pudo conectar con Apps Script para consultar categorías.'));
+                };
+                document.head.appendChild(script);
+            });
+            return birthdayCategoryRequest;
         }
+
+        async function refreshBirthdayCategorySuggestions(selectedValue) {
+            const select = document.getElementById('bCategory');
+            if (!select) return;
+            const current = selectedValue !== undefined ? String(selectedValue || '').trim() : String(select.value || '').trim();
+            try {
+                birthdayCategoryOptions = await requestBirthdayCategoryOptions();
+            } catch (error) {
+                console.warn('Categorías de Sheets:', error);
+                // Si la consulta falla temporalmente, no se pierden las categorías visibles en los registros.
+                birthdayCategoryOptions = [...new Set((birthdays || []).map(item => String(item.category || '').trim()).filter(Boolean))];
+            }
+            const values = [...birthdayCategoryOptions];
+            // Un registro antiguo conserva su categoría aunque ya no figure en la validación actual.
+            if (current && !values.some(value => value.toLocaleLowerCase('es') === current.toLocaleLowerCase('es'))) {
+                values.push(current);
+            }
+            const fragment = document.createDocumentFragment();
+            const placeholder = document.createElement('option');
+            placeholder.value = '';
+            placeholder.textContent = 'Selecciona una categoría';
+            placeholder.disabled = true;
+            fragment.appendChild(placeholder);
+            values.forEach(value => {
+                const option = document.createElement('option');
+                option.value = value;
+                option.textContent = value;
+                fragment.appendChild(option);
+            });
+            select.replaceChildren(fragment);
+            select.value = current && values.includes(current) ? current : '';
+        }
+
+
 
         function parseSheetDate(rawDate) {
             if (!rawDate) return null;
@@ -3751,7 +3874,6 @@ button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-vis
 
         function renderBirthdays() {
             const listContainer = document.getElementById('birthdayList');
-            listContainer.classList.remove('is-loading'); listContainer.setAttribute('aria-busy','false');
             const emptyState = document.getElementById('emptyState');
             const searchVal = document.getElementById('searchInput').value.toLowerCase();
             const processed = birthdays.map((b, index) => ({ ...b, originalIndex: index, ...getNextBirthdayDetails(b.date) }));
@@ -3797,7 +3919,6 @@ button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-vis
                                 <div class="cumple-card-identity"><h4>${name}</h4><p class="cumple-card-date"><i class="fa-regular fa-calendar" aria-hidden="true"></i>${dateText}${age}</p></div>
                             </div>
                             <div class="cumple-card-actions">
-                                <button type="button" class="cumple-like-btn" data-like-id="${birthdayPhotoAttribute(b.id || '')}" aria-pressed="${Array.isArray(b.likedBy) && window.cumpleCurrentUid && b.likedBy.includes(window.cumpleCurrentUid) ? 'true' : 'false'}" onclick="event.stopPropagation();toggleBirthdayLike('${birthdayPhotoAttribute(b.id || '')}',this)" title="Me gusta"><i class="fa-solid fa-heart" aria-hidden="true"></i><span>${Number(b.likes||0)}</span></button>
                                 <button type="button" onclick="event.stopPropagation();editBirthday(${b.originalIndex})" aria-label="Editar a ${name}" title="Editar"><i class="fa-solid fa-pen" aria-hidden="true"></i></button>
                                 <button type="button" onclick="event.stopPropagation();deleteBirthday(${b.originalIndex})" aria-label="Eliminar a ${name}" title="Eliminar"><i class="fa-solid fa-trash" aria-hidden="true"></i></button>
                             </div>
@@ -4086,8 +4207,9 @@ button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-vis
             } finally { clearTimeout(timer); }
         }
 
-        function openModal() {
+        async function openModal() {
             if (birthdaySaveInProgress) return;
+            await refreshBirthdayCategorySuggestions('');
             birthdayOriginalPhoto = '';
             birthdayPhotoAuthorizationRequired = false;
             birthdayDraftId = createBirthdayId();
@@ -4121,6 +4243,10 @@ button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-vis
             const name = document.getElementById('bName').value.trim();
             const date = document.getElementById('bDate').value;
             const category = normalizeBirthdayCategory(document.getElementById('bCategory').value);
+            if (!category || category === 'Otro' && !document.getElementById('bCategory').value) {
+                showCustomModal('Falta la categoría', 'Selecciona una categoría del menú desplegable.');
+                return;
+            }
             let photo = document.getElementById('bPhoto').value.trim();
             const notes = document.getElementById('bNotes').value.trim();
 
@@ -4203,7 +4329,7 @@ button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-vis
             }
         }
 
-        function editBirthday(index) {
+        async function editBirthday(index) {
             if (birthdaySaveInProgress) return;
             const b = birthdays[index];
             if (!b) return;
@@ -4213,7 +4339,7 @@ button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-vis
             document.getElementById('editIndex').value = index;
             document.getElementById('bName').value = b.name;
             document.getElementById('bDate').value = b.date;
-            refreshBirthdayCategorySuggestions();
+            await refreshBirthdayCategorySuggestions(b.category);
             document.getElementById('bCategory').value = normalizeBirthdayCategory(b.category);
             document.getElementById('bPhoto').value = normalizeBirthdayPhotoReference(b.photo) || b.photo || '';
             document.getElementById('bNotes').value = b.notes || '';
@@ -4863,7 +4989,7 @@ button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-vis
             }
 
             function getLocalPushInstallationId() {
-                return localStorage.getItem('cumple_general_cumpleapp_fcm_installation_id') || '';
+                return localStorage.getItem('isss_cat_cumpleapp_fcm_installation_id') || '';
             }
 
             function waitForLocalPushInstallationId(timeoutMs = 6000) {
@@ -5724,9 +5850,9 @@ button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-vis
 
                 Object.keys(localStorage).forEach(key => {
                     if (
-                        key.startsWith('cumple_general_cumpleapp_notice_') ||
-                        key.startsWith('cumple_general_cumpleapp_popup_') ||
-                        key.startsWith('cumple_general_birthday_celebration_shown_')
+                        key.startsWith('isss_cat_cumpleapp_notice_') ||
+                        key.startsWith('isss_cat_cumpleapp_popup_') ||
+                        key.startsWith('isss_cat_birthday_celebration_shown_')
                     ) {
                         localStorage.removeItem(key);
                         removed++;
@@ -5965,7 +6091,260 @@ button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-vis
 
 </script>
 
-    <!-- Firebase Cloud Messaging antiguo retirado: el backend principal ahora es Firestore. -->
+    <!-- ===== FIREBASE CLOUD MESSAGING: NOTIFICACIONES CON LA WEB CERRADA ===== -->
+    <script src="./firebase-config.js?v=push-20261002"></script>
+    <script>
+        (function () {
+            const SDK = 'https://www.gstatic.com/firebasejs/12.19.0/';
+            const ID_KEY = 'isss_cat_cumpleapp_fcm_installation_id';
+            const SYNC_KEY = 'cumpleapp_push_last_server_sync';
+            let sdk, messaging, registration, initPromise, activeAttempt, fidWaiter;
+            let retryTimer, retryCount = 0, lastAttemptAt = 0;
+            window.cumplePushReady = false;
+            window.cumplePushState = { phase: 'pending', message: 'Activa los avisos de cumpleaños en este dispositivo.' };
+
+            function hasConfirmedRegistration() {
+                if (!('Notification' in window) || Notification.permission !== 'granted') return false;
+                try {
+                    return Boolean(localStorage.getItem(ID_KEY)) && Number(localStorage.getItem(SYNC_KEY)) > 0;
+                } catch (_) { return false; }
+            }
+
+            function updateState(phase, message) {
+                window.cumplePushReady = phase === 'ready';
+                window.cumplePushState = { phase, message };
+                const notice = document.getElementById('cumplePushNotice');
+                const checkingInBackground = ['pending', 'registering', 'offline'].includes(phase) && hasConfirmedRegistration();
+                if (notice) notice.hidden = phase === 'ready' || checkingInBackground;
+                const box = document.getElementById('cumplePushStatusText');
+                if (box) box.textContent = message;
+                const badge = document.getElementById('notifBadge');
+                if (badge) badge.classList.toggle('hidden', phase === 'ready');
+                const button = document.getElementById('cumplePushTestButton');
+                if (button) button.disabled = phase !== 'ready';
+                window.dispatchEvent(new CustomEvent('cumplepushstatechange'));
+            }
+
+            function configProblem() {
+                const cfg = window.CUMPLEAPP_FIREBASE_CONFIG || {};
+                const missing = ['apiKey', 'projectId', 'messagingSenderId', 'appId']
+                    .filter(key => !cfg[key] || /REEMPLAZAR|YOUR_|TODO/i.test(String(cfg[key])));
+                if (missing.length) return 'Falta completar firebase-config.js: ' + missing.join(', ') + '.';
+                const vapid = String(window.CUMPLEAPP_VAPID_KEY || '');
+                if (!/^[A-Za-z0-9_-]{87}$/.test(vapid)) return 'Falta la clave pública VAPID válida en firebase-config.js.';
+                return '';
+            }
+
+            function withTimeout(promise, milliseconds, message) {
+                let timer;
+                return Promise.race([promise, new Promise((_, reject) => {
+                    timer = setTimeout(() => reject(new Error(message)), milliseconds);
+                })]).finally(() => clearTimeout(timer));
+            }
+
+            async function postPush(action, data) {
+                const controller = new AbortController();
+                const timer = setTimeout(() => controller.abort(), 25000);
+                try {
+                    const response = await fetch(googleAppsScriptUrl, {
+                        method: 'POST', mode: 'cors', credentials: 'omit', redirect: 'follow',
+                        headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+                        body: JSON.stringify({ action, ...data }), signal: controller.signal
+                    });
+                    if (!response.ok) throw new Error('Apps Script no respondió. Revisa la implementación.');
+                    let result;
+                    try { result = await response.json(); }
+                    catch (_) { throw new Error('Apps Script no devolvió la confirmación. Publica la nueva versión con acceso para Cualquier persona.'); }
+                    if (result.status !== 'success') throw new Error(result.message || 'El servidor rechazó el registro.');
+                    return result;
+                } catch (error) {
+                    if (error.name === 'AbortError') throw new Error('Apps Script tardó demasiado. Se volverá a intentar con conexión.');
+                    if (error instanceof TypeError) throw new Error('No se pudo confirmar la conexión con Apps Script. Revisa Internet y el acceso de la implementación.');
+                    throw error;
+                } finally { clearTimeout(timer); }
+            }
+
+            async function confirmRegistration(id) {
+                updateState('registering', 'Confirmando este dispositivo con el servidor…');
+                const result = await postPush('registerPush', {
+                    installationId: id, projectId: window.CUMPLEAPP_FIREBASE_CONFIG.projectId,
+                    userAgent: navigator.userAgent, platform: navigator.platform || ''
+                });
+                if (result.action !== 'registerPush' || result.installationId !== id || result.registered !== true) {
+                    throw new Error('El servidor usa una versión anterior. Actualiza Código.gs y publica una Nueva versión.');
+                }
+                if (!result.automaticReady) throw new Error(result.message || 'Falta activar el envío automático en Apps Script.');
+                localStorage.setItem(SYNC_KEY, String(Date.now()));
+                retryCount = 0; clearTimeout(retryTimer);
+                updateState('ready', 'Avisos activados en este dispositivo. Puedes probarlos desde la campanita.');
+                return true;
+            }
+
+            async function showForegroundMessage(payload) {
+                return window.cumpleDisplayForegroundNotification(payload, registration);
+            }
+
+            async function initializeMessaging() {
+                if (messaging) return;
+                if (initPromise) return initPromise;
+                initPromise = (async () => {
+                    let appSdk;
+                    try { [appSdk, sdk] = await withTimeout(Promise.all([
+                        import(SDK + 'firebase-app.js'), import(SDK + 'firebase-messaging.js')
+                    ]), 20000, 'Firebase tardó demasiado en cargar. Revisa Internet.'); }
+                    catch (_) { throw new Error('No se pudo cargar Firebase. Revisa Internet y los bloqueadores de contenido.'); }
+                    if (!(await sdk.isSupported())) throw new Error('Este navegador no admite avisos Push. Prueba Chrome en Android o la app instalada en iPhone.');
+                    registration = await withTimeout(navigator.serviceWorker.register('./sw.js', {
+                        scope: './', updateViaCache: 'none'
+                    }), 20000, 'No se pudo registrar sw.js. Comprueba que esté publicado junto a Cumple.html.');
+                    await withTimeout(navigator.serviceWorker.ready, 20000, 'El servicio de notificaciones no se activó. Revisa sw.js y firebase-config.js.');
+                    registration.update().catch(() => {});
+                    const app = appSdk.getApps().length ? appSdk.getApp() : appSdk.initializeApp(window.CUMPLEAPP_FIREBASE_CONFIG);
+                    messaging = sdk.getMessaging(app);
+                    sdk.onRegistered(messaging, id => {
+                        if (!id) return;
+                        localStorage.setItem(ID_KEY, id);
+                        if (fidWaiter) fidWaiter(id);
+                        else if (!activeAttempt) confirmRegistration(id).catch(fail);
+                    });
+                    sdk.onUnregistered(messaging, id => {
+                        if (localStorage.getItem(ID_KEY) !== id) return;
+                        localStorage.removeItem(ID_KEY); localStorage.removeItem(SYNC_KEY);
+                        updateState('pending', 'El registro cambió. Pulsa Activar avisos para renovarlo.');
+                        postPush('unregisterPush', { installationId: id }).catch(() => {});
+                    });
+                    sdk.onMessage(messaging, payload => { showForegroundMessage(payload).catch(() => {
+                        updateState('error', 'Llegó un aviso, pero el navegador no pudo mostrarlo. Revisa sus permisos.');
+                    }); });
+                })();
+                try { await initPromise; }
+                finally { initPromise = null; }
+            }
+
+            function scheduleRetry() {
+                clearTimeout(retryTimer);
+                if (retryCount >= 3 || !navigator.onLine) return;
+                const delay = [30000, 120000, 300000][retryCount++];
+                retryTimer = setTimeout(() => window.enableBackgroundPushNotifications(), delay);
+            }
+
+            function fail(error) {
+                updateState('error', error && error.message || 'No se confirmó el registro de notificaciones.');
+                scheduleRetry();
+                return false;
+            }
+
+            window.enableBackgroundPushNotifications = function () {
+                if (activeAttempt) return activeAttempt;
+                const problem = configProblem();
+                if (problem) { updateState('config', problem); return Promise.resolve(false); }
+                if (!window.isSecureContext || !('serviceWorker' in navigator) || !('Notification' in window)) {
+                    updateState('unsupported', 'Abre CumpleApp por HTTPS en un navegador que admita notificaciones.');
+                    return Promise.resolve(false);
+                }
+                if (typeof getCumpleBrowserInfo === 'function') {
+                    const info = getCumpleBrowserInfo();
+                    if (info.isIOS && !info.isStandalone) {
+                        updateState('install', 'En iPhone/iPad, agrega CumpleApp a la pantalla de inicio y ábrela desde ese icono.');
+                        return Promise.resolve(false);
+                    }
+                }
+                if (Notification.permission !== 'granted') {
+                    updateState('permission', Notification.permission === 'denied' ? 'Los avisos están bloqueados en los permisos del navegador.' : 'Pulsa Activar avisos y permite las notificaciones.');
+                    return Promise.resolve(false);
+                }
+                if (!navigator.onLine) { updateState('offline', 'Sin conexión. El registro se reintentará al volver Internet.'); return Promise.resolve(false); }
+                lastAttemptAt = Date.now();
+                activeAttempt = (async () => {
+                    try {
+                        updateState('registering', 'Conectando las notificaciones…');
+                        await initializeMessaging();
+                        const idPromise = new Promise(resolve => { fidWaiter = resolve; });
+                        const [, id] = await withTimeout(Promise.all([
+                            sdk.register(messaging, { vapidKey: window.CUMPLEAPP_VAPID_KEY, serviceWorkerRegistration: registration }), idPromise
+                        ]), 30000, 'Firebase no confirmó el dispositivo. Revisa la clave VAPID y la configuración del proyecto.');
+                        return await confirmRegistration(id);
+                    } catch (error) { return fail(error); }
+                    finally { fidWaiter = null; activeAttempt = null; }
+                })();
+                return activeAttempt;
+            };
+            window.resyncCumplePushDevice = () => window.enableBackgroundPushNotifications();
+            window.firebasePushConfigReadyForPanel = () => !configProblem();
+            window.checkFirebaseMessagingSupport = async () => {
+                if (!('Notification' in window) || !('serviceWorker' in navigator)) return false;
+                try { const api = sdk || await import(SDK + 'firebase-messaging.js'); return await api.isSupported(); }
+                catch (_) { return false; }
+            };
+            function schedulePushFromServer(installationId) {
+                // Esta acción ya existe como GET en la implementación de Apps Script.
+                return new Promise((resolve, reject) => {
+                    const callback = '__cumpleClosedPush_' + Date.now() + '_' + Math.random().toString(36).slice(2);
+                    const script = document.createElement('script');
+                    const url = new URL(googleAppsScriptUrl);
+                    url.searchParams.set('action', 'scheduleClosedPushTest');
+                    url.searchParams.set('installationId', installationId);
+                    url.searchParams.set('prefix', callback);
+                    let timer;
+                    function cleanup() { clearTimeout(timer); script.remove(); delete window[callback]; }
+                    window[callback] = result => {
+                        cleanup();
+                        if (!result || result.status !== 'success') reject(new Error(result && result.message || 'El servidor no confirmó la programación.'));
+                        else resolve(result);
+                    };
+                    script.onerror = () => { cleanup(); reject(new Error('No se pudo conectar para programar la prueba.')); };
+                    timer = setTimeout(() => { cleanup(); reject(new Error('El servidor no respondió a tiempo. No se confirmó la prueba.')); }, 25000);
+                    script.src = url.href; document.head.appendChild(script);
+                });
+            }
+            let pushTestBusy = false;
+            async function runNotificationTest(closed) {
+                if (pushTestBusy) return;
+                pushTestBusy = true;
+                openCumpleNotificationCenter();
+                setCumpleNotificationTestStatus(closed ? 'Programando el aviso desde el servidor…' : 'Enviando un aviso a este dispositivo…', true);
+                let message;
+                try {
+                    if (!(await window.enableBackgroundPushNotifications())) throw new Error(window.cumplePushState.message);
+                    const id = localStorage.getItem(ID_KEY);
+                    const result = closed ? await schedulePushFromServer(id)
+                        : await postPush('testPushDevice', {installationId:id});
+                    if (closed) {
+                        if (!result.scheduled) throw new Error(result.message || 'El servidor no confirmó la programación.');
+                        message = 'Prueba programada. Ahora cierra CumpleApp o esta pestaña. El servidor enviará el aviso aproximadamente en 1 minuto. En PC, permite que el navegador siga en segundo plano y mantén el equipo encendido con Internet.';
+                    } else {
+                        if (!result.sent) throw new Error(result.message || 'Firebase no aceptó la prueba.');
+                        message = 'El servidor aceptó el envío. Mantén CumpleApp abierta y comprueba el aviso del sistema. Si no ves el banner, revisa el centro de notificaciones y No molestar.';
+                    }
+                } catch (error) { message = error && error.message || 'No se pudo realizar la prueba. Revisa la conexión.'; }
+                finally { pushTestBusy = false; setCumpleNotificationTestStatus(message, false); }
+            }
+            window.cumpleTestPush = () => runNotificationTest(false);
+            window.cumpleScheduleClosedPush = () => runNotificationTest(true);
+
+            function resume() {
+                if (!('Notification' in window) || Notification.permission !== 'granted') {
+                    if ('Notification' in window) {
+                        updateState('permission', Notification.permission === 'denied'
+                            ? 'Los avisos están bloqueados en los permisos del navegador.'
+                            : 'Pulsa Activar avisos y permite las notificaciones.');
+                    }
+                    return;
+                }
+                const lastSync = Number(localStorage.getItem(SYNC_KEY) || 0);
+                if (Date.now() - lastAttemptAt < 30000) return;
+                if (!window.cumplePushReady || Date.now() - lastSync > 6 * 3600000) window.enableBackgroundPushNotifications();
+            }
+            window.addEventListener('online', () => { retryCount = 0; lastAttemptAt = 0; resume(); });
+            window.addEventListener('pageshow', resume);
+            window.addEventListener('focus', resume);
+            document.addEventListener('visibilitychange', () => { if (!document.hidden) resume(); });
+            updateState(window.cumplePushState.phase, window.cumplePushState.message);
+            const problem = configProblem();
+            if (problem) updateState('config', problem);
+            else resume();
+        })();
+    </script>
 
 
     <!-- ===== AVISO INICIAL MÓVIL: INSTALAR APP + ACTIVAR NOTIFICACIONES ===== -->
@@ -6291,7 +6670,7 @@ button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-vis
     window.toggleCumpleNeon = function () {
         enabled = !enabled;
         root.classList.toggle('cumple-neon', enabled);
-        try { localStorage.setItem('cumple_general_cumpleapp_neon_enabled', enabled ? 'on' : 'off'); } catch (_) {}
+        try { localStorage.setItem('isss_cat_cumpleapp_neon_enabled', enabled ? 'on' : 'off'); } catch (_) {}
         if (!enabled && particles) particles.replaceChildren();
         updateControl();
         if (typeof playNeonSound === 'function') playNeonSound(enabled);
@@ -6348,78 +6727,5 @@ button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-vis
 })();
 
 </script>
-<script>
-(()=>{const root=document.getElementById('appTopProgress'),bar=root?.querySelector('.bar'),overlay=document.getElementById('appBootOverlay');let pct=8,timer=null;
- window.cumpleProgressStart=()=>{if(!root||!bar)return;clearTimeout(timer);root.classList.remove('done');root.classList.add('active');pct=Math.max(pct,8);bar.style.width=pct+'%';timer=setInterval(()=>{pct=Math.min(92,pct+Math.max(1,(92-pct)*.08));bar.style.width=pct+'%'},180)};
- window.cumpleProgressDone=()=>{if(!root||!bar)return;clearInterval(timer);pct=100;bar.style.width='100%';root.classList.add('active');setTimeout(()=>{root.classList.add('done');root.classList.remove('active');pct=8;bar.style.width='0%'},280)};
- window.cumpleBootDone=()=>{if(overlay){overlay.classList.add('is-hidden');setTimeout(()=>overlay.remove(),550)}window.cumpleProgressDone()};
- window.cumpleProgressStart();
- document.addEventListener('click',e=>{const a=e.target.closest('a[href]');if(a&&a.href&&a.origin===location.origin&&!a.target&&a.getAttribute('href')!=='#'){window.cumpleProgressStart();setTimeout(window.cumpleProgressDone,900)}});
-})();
-</script>
-<script src="./firebase-config.js"></script>
-<div id="firebaseStatus" data-state="loading">Conectando con Firebase…</div>
-<script>window.getCumpleBirthdays=()=>birthdays;window.setCumpleBirthdays=value=>{birthdays=value;};window.getPendingBirthdayPhoto=()=>pendingBirthdayPhoto;window.getBirthdayDeleteTarget=()=>birthdayDeleteTarget;window.getBirthdaySaveInProgress=()=>birthdaySaveInProgress;window.setBirthdaySaveInProgress=value=>{birthdaySaveInProgress=value;};</script>
-<script type="module">
-import { initializeApp, getApps, getApp } from 'https://www.gstatic.com/firebasejs/12.7.0/firebase-app.js';
-import { getAuth, signInAnonymously, onAuthStateChanged } from 'https://www.gstatic.com/firebasejs/12.7.0/firebase-auth.js';
-import { getFirestore, collection, doc, getDocs, addDoc, setDoc, deleteDoc, serverTimestamp, query, orderBy, onSnapshot, runTransaction } from 'https://www.gstatic.com/firebasejs/12.7.0/firebase-firestore.js';
-import { getStorage, ref, uploadBytes, getDownloadURL, deleteObject } from 'https://www.gstatic.com/firebasejs/12.7.0/firebase-storage.js';
-const statusEl=document.getElementById('firebaseStatus');
-const status=(msg,state='ok')=>{statusEl.textContent=msg;statusEl.dataset.state=state};
-let db,storage,auth,unsubscribe=null,ready=false,currentUser=null;
-const cfg=window.CUMPLEAPP_FIREBASE_CONFIG;
-if(!cfg||!cfg.apiKey||!cfg.projectId||!cfg.appId){status('Falta configurar firebase-config.js','error');throw new Error('Configura firebase-config.js con los datos de tu proyecto.');}
-try{
- const app=getApps().length?getApp():initializeApp(cfg); auth=getAuth(app); db=getFirestore(app); storage=getStorage(app);
- const credential=await signInAnonymously(auth); currentUser=credential.user; window.cumpleCurrentUid=currentUser.uid;
- await new Promise((resolve,reject)=>{const timer=setTimeout(()=>reject(new Error('Firebase Auth tardó demasiado.')),15000);const off=onAuthStateChanged(auth,u=>{if(u){clearTimeout(timer);off();resolve();}});});
- ready=true; status('Firebase conectado');
-}catch(e){status('Error Firebase: '+(e.message||e),'error');window.cumpleBootDone?.();console.error('CumpleApp Firebase:',e);throw e;}
-const birthdaysRef=collection(db,'cumpleapp_birthdays');
-function normalizeDoc(d){const x=d.data();return {id:d.id,name:String(x.name||''),date:String(x.date||''),category:String(x.category||'Otro'),notes:String(x.notes||''),photo:String(x.photo||''),likes:Number(x.likes||0),likedBy:Array.isArray(x.likedBy)?x.likedBy:[],createdAt:x.createdAt||null,updatedAt:x.updatedAt||null};}
-async function loadCloud(){if(!ready)return;window.cumpleProgressStart?.();try{const snap=await getDocs(query(birthdaysRef,orderBy('date')));window.setCumpleBirthdays(snap.docs.map(normalizeDoc));localStorage.setItem('cumple_general_birthday_app_data',JSON.stringify(window.getCumpleBirthdays()));refreshAllViews();status('Sincronizado · '+window.getCumpleBirthdays().length+' cumpleaños');}catch(e){status('No se pudo leer Firestore: '+e.message,'error');console.error(e);throw e;}finally{window.cumpleBootDone?.();}}
-window.toggleBirthdayLike=async function(id,button){
- if(!id||!ready||!currentUser||!button)return;
- const rows=window.getCumpleBirthdays();const item=rows.find(x=>x.id===id);if(!item)return;
- const uid=currentUser.uid,wasLiked=Array.isArray(item.likedBy)&&item.likedBy.includes(uid),oldLikes=Number(item.likes||0),oldLikedBy=[...(item.likedBy||[])];
- item.likes=Math.max(0,oldLikes+(wasLiked?-1:1));item.likedBy=wasLiked?oldLikedBy.filter(x=>x!==uid):[...oldLikedBy,uid];
- const paint=()=>{button.querySelector('span').textContent=String(item.likes);button.setAttribute('aria-pressed',String(item.likedBy.includes(uid)));};paint();
- try{await runTransaction(db,async tx=>{const refDoc=doc(db,'cumpleapp_birthdays',id);const snap=await tx.get(refDoc);if(!snap.exists())throw new Error('El cumpleaños ya no existe.');const data=snap.data(),list=Array.isArray(data.likedBy)?data.likedBy:[],liked=list.includes(uid);tx.update(refDoc,{likedBy:liked?list.filter(x=>x!==uid):[...list,uid],likes:Math.max(0,Number(data.likes||0)+(liked?-1:1)),updatedAt:serverTimestamp()});});}
- catch(err){item.likes=oldLikes;item.likedBy=oldLikedBy;paint();status('No se pudo guardar el me gusta. Se revirtió el cambio.','error');console.error('CumpleApp like:',err);}
-};
-window.syncFromGoogleSheets=async function(){return loadCloud();};
-window.sendToGoogleSheets=async function(payload){
- if(!ready)throw new Error('Firebase todavía no está conectado.');
- try{
-  if(payload.action==='add') {const data={name:payload.name,date:payload.date,category:payload.category||'Otro',notes:payload.notes||'',photo:payload.photo||'',createdAt:serverTimestamp(),updatedAt:serverTimestamp()};const r=await addDoc(birthdaysRef,data);return {status:'success',action:'create',id:r.id};}
-  if(payload.action==='update'){if(!payload.id)throw new Error('El registro no tiene identificador de Firebase.');const {id,...rest}=payload;await setDoc(doc(db,'cumpleapp_birthdays',id),{name:rest.name,date:rest.date,category:rest.category||'Otro',notes:rest.notes||'',photo:rest.photo||'',updatedAt:serverTimestamp()},{merge:true});return {status:'success',action:'update',id};}
-  if(payload.action==='delete'){if(!payload.id)throw new Error('El registro no tiene identificador de Firebase.');await deleteDoc(doc(db,'cumpleapp_birthdays',payload.id));return {status:'success',action:'delete',id:payload.id};}
-  throw new Error('Operación no reconocida: '+payload.action);
- }catch(e){status('Error guardando en Firebase','error');throw new Error(e.message||'No se pudo guardar en Firebase.');}
-};
-window.uploadBirthdayPhotoToGitHub=async function(){
- const pending=window.getPendingBirthdayPhoto();if(!pending)return normalizeBirthdayPhotoReference(document.getElementById('bPhoto').value);
- if(!ready)throw new Error('Firebase no está conectado.');
- setBirthdayPhotoStatus('Subiendo foto a Firebase Storage…');
- const blob=await (await fetch(pending.dataUrl)).blob();
- const filename='cumpleanos/'+(pending.uploadId||createBirthdayId())+'.jpg';
- const target=ref(storage,filename);await uploadBytes(target,blob,{contentType:blob.type||'image/jpeg'});
- const url=await getDownloadURL(target);pending.uploadedFileName=url;document.getElementById('bPhoto').value=url;
- setBirthdayPhotoStatus('Foto guardada en Firebase Storage.','success');return url;
-};
-window.confirmDeleteBirthday=async function(event){
- event.preventDefault();if(window.getBirthdaySaveInProgress()||!window.getBirthdayDeleteTarget())return;
- const birthday=window.getBirthdayDeleteTarget();const statusNode=document.getElementById('birthdayDeleteStatus');
- window.setBirthdaySaveInProgress(true);statusNode.textContent='Eliminando en Firebase…';
- try{await deleteDoc(doc(db,'cumpleapp_birthdays',birthday.id));const current=window.getCumpleBirthdays();const i=current.indexOf(birthday);if(i>=0)current.splice(i,1);window.setCumpleBirthdays(current);saveData();document.getElementById('birthdayDeleteDialog').close();resetBirthdayDeleteDialog();refreshAllViews();status('Cumpleaños eliminado');showCustomModal('Eliminado','El cumpleaños se eliminó correctamente de Firebase.');}
- catch(e){statusNode.textContent='No se pudo eliminar: '+e.message;status('Error al eliminar','error');}
- finally{birthdaySaveInProgress=false;}
-};
-// Reemplaza el arranque anterior que consultaba Google Sheets.
-window.onload=function(){updateSoundUI();checkNotificationPermissionUI();loadCloud().catch(()=>{});checkAndTriggerAlerts();setTimeout(checkAndShowBirthdayCelebration,1200);};
-window.addEventListener('online',()=>loadCloud().catch(()=>{}));
-</script>
-
 </body>
 </html>
